@@ -180,7 +180,7 @@ const draw=()=>{const n=len(),ok=n>0;
  $('go').setAttribute('aria-disabled',!ok);$('go').textContent=ok?'Enviar al buzón':'Escribe para poder enviarla'};
 const write=()=>{if(busy||!$('veil').hidden)return;B.remove('lit','idle');dawnTo=0;$('veil').hidden=false;$('scene').inert=true;draw();setTimeout(()=>$('m').focus(),calm?0:700)};
 const home=()=>{B.add('idle');say('Buzón de quejas','Suelta aquí lo que te molestó de mí. Lo voy a leer con calma.');act([$('m').value?'Continuar mi queja':'Escribir una queja','btn',write],...(ENLACE?[]:[['Vista previa: el buzón todavía no está conectado','note']]))};
-const done=()=>{B.add('lit');goal=0;dawnTo=1;
+const done=()=>{busy=false;B.add('lit');goal=0;dawnTo=1;
  say('Gracias por confiar en mí','No quiero que nunca dejemos de entendernos.',true);
  act(['Escribir otra queja','btn',()=>{busy=false;write()}],...(ENLACE?[]:[['Vista previa: esta queja no se guardó','note']]))};
 const send=async()=>{if(busy)return;if(!len()){const p=$('paper');p.classList.remove('no');void p.offsetWidth;p.classList.add('no');$('m').focus();return}
